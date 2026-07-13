@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLÉGANCE | The Essence Of Timeless Luxury</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Luxury Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap"
+        rel="stylesheet">
+    <!-- GSAP & ScrollTrigger Core Engines -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Premium Custom Luxury Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="custom-cursor-glow" id="customCursorGlow"></div>
+
+    <!-- Global Scroll Progress Indicator -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Preloader & Logo Reveal Scene -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <h1 class="preloader-logo">ÉLÉGANCE</h1>
+            <div class="preloader-line-wrap">
+                <div class="preloader-line"></div>
+            </div>
+            <p class="preloader-subtitle">HAUTE PARFUMERIE</p>
+        </div>
+    </div>
+
+    <!-- Transparent Luxury Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">ÉLÉGANCE</a>
+            <div class="nav-links">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#scroll-story" class="nav-link">Story</a>
+                <a href="#collection" class="nav-link">Collection</a>
+                <a href="#ingredients" class="nav-link">Ingredients</a>
+                <a href="#experience" class="nav-link">Experience</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#collection" class="btn-nav-shop">Shop Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN APP WRAPPER -->
+    <main id="main-content">
+
+        <!-- 1. HERO SECTION: CINEMATIC PERFUME REVEAL -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg-glow"></div>
+            <div class="particle-container" id="heroParticles"></div>
+
+            <div class="hero-container">
+                <div class="hero-text-content">
+                    <p class="hero-tagline">HAUTE PARFUMERIE PARIS</p>
+                    <h1 class="hero-title" id="heroTitle">The Essence Of<br><span class="italic-serif">Timeless
+                            Luxury</span></h1>
+                    <p class="hero-desc">A fragrance crafted exquisitely for those who leave an unforgettable impression
+                        across time.</p>
+                    <div class="hero-cta-group">
+                        <a href="#scroll-story" class="btn-primary">Discover Collection</a>
+                        <a href="#collection" class="btn-secondary">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Absolute Pinned Hero Bottle Container -->
+            <div class="hero-bottle-wrapper" id="heroBottleWrap">
+                <div class="luxury-bottle" id="heroBottle">
+                    <div class="bottle-cap"></div>
+                    <div class="bottle-neck"></div>
+                    <div class="bottle-body">
+                        <div class="bottle-label">
+                            <h2>ÉLÉGANCE</h2>
+                            <p>N° 5</p>
+                        </div>
+                        <div class="liquid-fluid"></div>
+                        <div class="glass-reflection"></div>
+                    </div>
+                    <div class="bottle-shadow"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. APPLE-STYLE SCROLL STORY EXPERIENCE -->
+        <section id="scroll-story" class="scroll-story-section">
+            <div class="story-pin-trigger">
+                <div class="ing-item citrus-note" style="top:50%; left:50%;"></div>
+                <!-- Fixed/Pinned Context Container -->
+                <div class="story-viewport">
+
+                    <!-- Dynamic Text Panels Layer -->
+                    <div class="story-text-container">
+                        <div class="story-panel panel-1 active">
+                            <h2>A Golden Revelation</h2>
+                            <p>Forged in the heart of absolute darkness, catching rays of eternal morning light.</p>
+                        </div>
+                        <div class="story-panel panel-2">
+                            <h2>The Rare Alchemy</h2>
+                            <p>A symphonic blending of selected midnight roses, raw organic vanilla beans, and dense,
+                                dark aromatic agarwood.</p>
+                        </div>
+                        <div class="story-panel panel-3">
+                            <h2>释放 Infinite Sillage</h2>
+                            <p>An olfactive escape vector. The moment the seal breaks, standard sensory boundaries
+                                dissolve entirely.</p>
+                        </div>
+                        <div class="story-panel panel-4">
+                            <h2>ÉLÉGANCE Privé</h2>
+                            <p>Your distinctive aesthetic signature, bottled perfectly forever.</p>
+                        </div>
+                    </div>
+
+                    <!-- Story Stage Particle and Environment Layer -->
+                    <div class="story-environment">
+                        <div class="mist-overlay" id="storyMist"></div>
+                        <div class="ingredient-scatter" id="ingredientScatter">
+                            <div class="ing-item rose-petal" style="top:15%; left:10%;"></div>
+                            <div class="ing-item vanilla-pod" style="top:25%; right:12%;"></div>
+                            <div class="ing-item jasmine-flower" style="bottom:20%; left:15%;"></div>
+                            <div class="ing-item amber-crystal" style="bottom:15%; right:18%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Story Bottle Space Container -->
+                    <div class="story-bottle-space" id="storyBottleSpace">
+                        <!-- Cloned/Teleported Interactive Bottle Core Rendered Dynamically inside Script -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. PERFUME COLLECTION SECTION -->
+        <section id="collection" class="collection-section">
+            <div class="section-header">
+                <span class="section-subtitle">LES EXCLUSIFS</span>
+                <h2 class="section-title">The Private Collection</h2>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="collection-grid">
+                <!-- Product Card 1 -->
+                <div class="product-card" data-tilt>
+                    <div class="product-img-frame">
+                        <div class="luxury-bottle size-sm variant-rose">
+                            <div class="bottle-cap"></div>
+                            <div class="bottle-neck"></div>
+                            <div class="bottle-body">
+                                <div class="bottle-label">
+                                    <h3>Midnight Rose</h3>
+                                </div>
+                                <div class="liquid-fluid"></div>
+                                <div class="glass-reflection"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="prod-category">Floral Olfactive</span>
+                        <h3 class="prod-name">Midnight Rose</h3>
+                        <p class="prod-desc">Damask rose absolute interlaced with dark blackcurrant and warm patchouli
+                            vectors.</p>
+                        <div class="prod-meta">
+                            <span class="prod-price">$120</span>
+                            <button class="btn-view-details">Purchase</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card" data-tilt>
+                    <div class="product-img-frame">
+                        <div class="luxury-bottle size-sm variant-oud">
+                            <div class="bottle-cap"></div>
+                            <div class="bottle-neck"></div>
+                            <div class="bottle-body">
+                                <div class="bottle-label">
+                                    <h3>Golden Oud</h3>
+                                </div>
+                                <div class="liquid-fluid"></div>
+                                <div class="glass-reflection"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="prod-category">Oriental Woody</span>
+                        <h3 class="prod-name">Golden Oud</h3>
+                        <p class="prod-desc">Rare sustainable Cambodian agarwood, roasted amber resin, and warm precious
+                            spices.</p>
+                        <div class="prod-meta">
+                            <span class="prod-price">$180</span>
+                            <button class="btn-view-details">Purchase</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card" data-tilt>
+                    <div class="product-img-frame">
+                        <div class="luxury-bottle size-sm variant-vanilla">
+                            <div class="bottle-cap"></div>
+                            <div class="bottle-neck"></div>
+                            <div class="bottle-body">
+                                <div class="bottle-label">
+                                    <h3>Velvet Vanilla</h3>
+                                </div>
+                                <div class="liquid-fluid"></div>
+                                <div class="glass-reflection"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="prod-category">Gourmand Sweet</span>
+                        <h3 class="prod-name">Velvet Vanilla</h3>
+                        <p class="prod-desc">Madagascar vanilla orchid pods, integrated white musk, and clean solar
+                            accord.</p>
+                        <div class="prod-meta">
+                            <span class="prod-price">$140</span>
+                            <button class="btn-view-details">Purchase</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EDITORIAL INGREDIENTS SECTION -->
+        <section id="ingredients" class="ingredients-section">
+            <div class="editorial-container">
+                <div class="editorial-left">
+                    <span class="section-subtitle">THE HARVEST</span>
+                    <h2 class="editorial-title">Raw Elements <br>Of Pure Emotion</h2>
+                    <p class="editorial-lead">We sustainably cultivate our rare raw extractions across global
+                        ecosystems, tracking architectural perfection down to single molecule distillations.</p>
+
+                    <div class="ingredient-accordion">
+                        <div class="accordion-item active" data-target="ing-rose">
+                            <h3>01 / Centifolia Rose Petals</h3>
+                            <p>Hand-picked precisely at dawn in Grasse, preserving volatile dewpoint crystalline
+                                properties.</p>
+                        </div>
+                        <div class="accordion-item" data-target="ing-oud">
+                            <h3>02 / Deep Wild Agarwood (Oud)</h3>
+                            <p>Complex, highly spiritual resin extracted from highly protected, multi-century old trees.
+                            </p>
+                        </div>
+                        <div class="accordion-item" data-target="ing-vanilla">
+                            <h3>03 / Madagascar Orchid Vanilla</h3>
+                            <p>Solar cured over months to yield absolute maximum aromatic compound crystallization.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="editorial-right">
+                    <div class="editorial-image-showcase">
+                        <div class="ingredient-visual active" id="ing-rose">
+                            <!-- Add your image here -->
+                            <img src="rosee.jpg" alt="Rose Petals" class="showcase-img">
+                            <div class="visual-caption">Grasse Field Harvest, 06:14 AM</div>
+                        </div>
+                        <div class="ingredient-visual" id="ing-oud">
+                            <img src="oud.png" alt="Oud Resin" class="showcase-img">
+                            <div class="visual-caption">Dense Aromatic Resin Extraction</div>
+                        </div>
+                        <div class="ingredient-visual" id="ing-vanilla">
+                            <img src="vanilla.jpg" alt="Vanilla Orchid Pods" class="showcase-img">
+                            <div class="visual-caption">Slow Sun-Cured Orchid Pods</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. IMMERSIVE FRAGRANCE EXPERIENCE SECTION -->
+        <section id="experience" class="experience-section">
+            <div class="experience-lens-flare"></div>
+            <div class="experience-fog" id="expFog"></div>
+            <div class="experience-content">
+                <h2 class="experience-statement">More Than A Scent.<br><span class="gold-gradient-text">A Memory.</span>
+                </h2>
+                <p class="experience-subtext">Olfaction bypasses logic, processing instantly deep inside the human
+                    limbic system. It serves as your permanent unseen footprint upon reality.</p>
+            </div>
+        </section>
+
+        <!-- 7. HORIZONTAL SCROLL COLLECTION -->
+        <section class="horizontal-scroll-container" id="horizontalTrigger">
+            <div class="horizontal-track" id="horizontalTrack">
+
+                <div class="horizontal-slide slide-intro">
+                    <div class="slide-inner">
+                        <h2>The Visual Campaigns</h2>
+                        <p>Explore the architectural cinematic landscapes of the seasonal lookbooks.</p>
+                        <span class="swipe-indicator">Scroll Down to Advance Gallery →</span>
+                    </div>
+                </div>
+
+                <div class="horizontal-slide slide-img-1">
+                    <div class="slide-inner">
+                        <div class="campaign-editorial-card">
+                            <div class="editorial-photo-bg photo-1">
+                                <img src="perfumelandscape.png" alt="Description of the image for " class="img-fluid">
+                            </div>
+                            <div class="editorial-meta">
+                                <h3>L'Ombre Divine</h3>
+                                <p>Shot in Paris, France</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+               <div class="horizontal-slide slide-img-1">
+                    <div class="slide-inner">
+                        <div class="campaign-editorial-card">
+                            <div class="editorial-photo-bg photo-1">
+                                <img src="perfume3.png" alt="Description of the image for " class="img-fluid">
+                            </div>
+                            <div class="editorial-meta">
+                                <h3>Solaire Radiance</h3>
+                                <p>Shot in Casablanca, Morocco.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="horizontal-slide slide-img-1">
+                    <div class="slide-inner">
+                        <div class="campaign-editorial-card">
+                            <div class="editorial-photo-bg photo-1">
+                                <img src="perfume2.png" alt="Description of the image for " class="img-fluid">
+                            </div>
+                            <div class="editorial-meta">
+                                <h3>Nocturnal Amber</h3>
+                                <p>Shot in Kyoto, Japan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- 8. BRAND STORY SECTION -->
+        <section id="story-editorial" class="brand-story-section">
+            <div class="story-grid-layout">
+                <div class="story-left-col">
+                    <h2 class="huge-title">Crafted<br>With<br>Passion</h2>
+                </div>
+                <div class="story-right-col">
+                    <p class="story-body-lead">Established firmly in 1924, Maison ÉLÉGANCE has pioneered architectural
+                        scent composition for over a century.</p>
+                    <p class="story-body-text">We completely discard high-volume industrial processing methodologies.
+                        Every single crystal decanter is filled, checked, stamped, and packed by hand inside our clean
+                        atelier rooms. Our ingredients are exclusively sourced via long-standing micro-fair-trade family
+                        estates, making each annual iteration uniquely limited in bottle count.</p>
+                    <div class="craftsmanship-seal">
+                        <div class="seal-circle">Maison ÉLÉGANCE Certified</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FOOTER -->
+        <footer class="luxury-footer">
+            <div class="footer-top">
+                <div class="footer-brand-column">
+                    <h2 class="footer-logo">ÉLÉGANCE</h2>
+                    <p class="footer-brand-tagline">Haute Parfumerie & Artistry</p>
+                </div>
+
+                <div class="footer-links-column">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#scroll-story">Story Experience</a></li>
+                        <li><a href="#collection">Collection</a></li>
+                        <li><a href="#ingredients">Ingredients</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-column">
+                    <h4>Legal & Concierge</h4>
+                    <ul>
+                        <li><a href="#">Private Consultations</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Privacy Framework</a></li>
+                        <li><a href="#">Corporate Ethics</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter-column">
+                    <h4>The Inner Circle</h4>
+                    <p>Subscribe to receive high-tier private reserve announcements and vintage allocation availability
+                        updates.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit" class="btn-submit">→</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright-text">&copy; 2026 ÉLÉGANCE International. Crafted for absolute luxury.</p>
+                <div class="footer-socials">
+                    <a href="#">Instagram</a>
+                    <a href="#">Vogue Modern</a>
+                    <a href="#">Pinterest</a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

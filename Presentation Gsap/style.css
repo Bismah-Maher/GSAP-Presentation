@@ -1,0 +1,1361 @@
+/* ==========================================================================
+   LUXURY DESIGN SYSTEM & GLOBAL STYLES
+   ========================================================================== */
+:root {
+    --bg-black: #0a0a0a;
+    --bg-dark-grey: #121212;
+    --ivory: #f4f1ea;
+    --champagne-gold: #d4af37;
+    --muted-gold: #aa882c;
+    --deep-brown: #231b15;
+    --text-muted: #8e8a82;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Montserrat', sans-serif;
+    --glass-blur: blur(20px);
+    --glass-border: rgba(212, 175, 55, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+html, body {
+    background-color: var(--bg-black);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    scroll-behavior: auto; /* Let GSAP handle smooth motion natively */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Selection Accent */
+::selection {
+    background-color: var(--champagne-gold);
+    color: var(--bg-black);
+}
+
+/* Scrollbar Interface */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-black);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--deep-brown);
+    border-radius: 3px;
+    border: 1px solid var(--champagne-gold);
+}
+
+/* Global Typography Elements */
+h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    cursor: none; /* Keep cursor consistency */
+}
+
+/* ==========================================================================
+   PREMIUM LUXURY INTERFACE EXTRA EFFECTS
+   ========================================================================== */
+.custom-cursor {
+    width: 8px;
+    height: 8px;
+    background-color: var(--champagne-gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+    transition: transform 0.1s ease;
+}
+
+.custom-cursor-glow {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--champagne-gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    opacity: 0.3;
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease, width 0.3s, height 0.3s;
+}
+
+/* Hover active state over buttons/links managed dynamically by JS */
+.custom-cursor-hover {
+    transform: translate(-50%, -50%) scale(1.6);
+    background-color: rgba(212, 175, 55, 0.2);
+    border-color: var(--ivory);
+}
+
+.scroll-progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 10001;
+    background: rgba(0,0,0,0.5);
+}
+
+.scroll-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--deep-brown), var(--champagne-gold), var(--ivory));
+}
+
+/* PRELOADER CINEMATIC COVER */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-black);
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.preloader-content {
+    text-align: center;
+}
+
+.preloader-logo {
+    font-size: 4rem;
+    font-weight: 300;
+    letter-spacing: 14px;
+    color: var(--ivory);
+    margin-bottom: 15px;
+}
+
+.preloader-line-wrap {
+    width: 200px;
+    height: 1px;
+    background-color: rgba(244, 241, 234, 0.1);
+    margin: 0 auto 15px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.preloader-line {
+    position: absolute;
+    width: 0%;
+    height: 100%;
+    background-color: var(--champagne-gold);
+    left: 0;
+    top: 0;
+}
+
+.preloader-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 6px;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   TRANSPARENT LUXURY NAVBAR
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 60px;
+    z-index: 1000;
+    transition: all 0.5s ease;
+}
+
+.navbar.sticky {
+    padding: 15px 60px;
+    background-color: rgba(10, 10, 10, 0.75);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.nav-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    letter-spacing: 6px;
+    color: var(--ivory);
+    font-weight: 400;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-link {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 300;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--champagne-gold);
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--champagne-gold);
+}
+
+.btn-nav-shop {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 10px 24px;
+    border: 1px solid var(--champagne-gold);
+    border-radius: 0px;
+    transition: all 0.4s ease;
+}
+
+.btn-nav-shop:hover {
+    background-color: var(--champagne-gold);
+    color: var(--bg-black);
+}
+
+/* ==========================================================================
+   ARTISTIC REUSABLE VIRTUAL BOTTLE GRAPHIC ENGINE (CSS POWERED)
+   ========================================================================== */
+.luxury-bottle {
+    position: relative;
+    width: 240px;
+    height: 400px;
+    margin: 0 auto;
+    z-index: 5;
+    transition: filter 0.5s ease;
+}
+
+.bottle-cap {
+    width: 90px;
+    height: 60px;
+    background: linear-gradient(135deg, #443422 0%, #d4af37 40%, #ffffff 55%, #aa882c 70%, #1a130e 100%);
+    margin: 0 auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.bottle-neck {
+    width: 40px;
+    height: 25px;
+    background: linear-gradient(90deg, #151515 0%, #d4af37 50%, #222 100%);
+    margin: 0 auto;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
+}
+
+.bottle-body {
+    width: 100%;
+    height: 315px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-top: 4px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px 20px 30px 30px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7), inset 0 0 40px rgba(255,255,255,0.05);
+}
+
+.bottle-label {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: 100px;
+    background-color: #0d0d0d;
+    border: 1px solid var(--champagne-gold);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.bottle-label h2, .bottle-label h3 {
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--ivory);
+    margin-bottom: 5px;
+}
+
+.bottle-label p {
+    font-size: 0.6rem;
+    letter-spacing: 4px;
+    color: var(--champagne-gold);
+    text-transform: uppercase;
+}
+
+.liquid-fluid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 75%;
+    background: linear-gradient(0deg, rgba(35, 27, 21, 0.95) 0%, rgba(170, 136, 44, 0.8) 70%, rgba(212, 175, 55, 0.4) 100%);
+    z-index: 1;
+    transition: height 0.5s ease;
+}
+
+.glass-reflection {
+    position: absolute;
+    top: 0;
+    left: 15px;
+    width: 25px;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.0) 100%);
+    z-index: 2;
+    transform: skewX(-10deg);
+}
+
+.bottle-shadow {
+    position: absolute;
+    bottom: -35px;
+    left: 10%;
+    width: 80%;
+    height: 20px;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 70%);
+    z-index: -1;
+    filter: blur(5px);
+}
+
+/* Bottle Variations Across Dynamic UI Layers */
+.size-sm {
+    transform: scale(0.65);
+    height: 350px;
+}
+.variant-rose .liquid-fluid {
+    background: linear-gradient(0deg, #2b1116 0%, #7d2235 70%, rgba(224, 86, 116, 0.4) 100%);
+}
+.variant-oud .liquid-fluid {
+    background: linear-gradient(0deg, #1c140e 0%, #4a2f15 70%, rgba(212, 154, 55, 0.4) 100%);
+}
+.variant-vanilla .liquid-fluid {
+    background: linear-gradient(0deg, #26241a 0%, #8c7643 70%, rgba(247, 233, 193, 0.4) 100%);
+}
+
+/* ==========================================================================
+   1. HERO SECTION
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 0 10%;
+    background: radial-gradient(circle at 70% 50%, #1e1711 0%, var(--bg-black) 70%);
+}
+
+.hero-bg-glow {
+    position: absolute;
+    top: 35%;
+    left: 65%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(0,0,0,0) 70%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: blur(40px);
+}
+
+.particle-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.gold-particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(212,175,55,0.8) 40%, rgba(0,0,0,0) 100%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 10;
+    width: 50%;
+}
+
+.hero-tagline {
+    font-size: 0.8rem;
+    letter-spacing: 6px;
+    color: var(--champagne-gold);
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    color: var(--ivory);
+}
+
+.hero-title .italic-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+}
+
+.hero-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin-bottom: 40px;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 20px;
+}
+
+.btn-primary {
+    padding: 18px 36px;
+    background-color: var(--ivory);
+    color: var(--bg-black);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-primary:hover {
+    background-color: var(--champagne-gold);
+    color: var(--bg-black);
+    box-shadow: 0 10px 30px rgba(212,175,55,0.2);
+}
+
+.btn-secondary {
+    padding: 18px 36px;
+    background-color: transparent;
+    border: 1px solid rgba(244, 241, 234, 0.3);
+    color: var(--ivory);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    border-color: var(--champagne-gold);
+    color: var(--champagne-gold);
+}
+
+.hero-bottle-wrapper {
+    position: absolute;
+    right: 22%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    perspective: 1000px;
+}
+
+/* ==========================================================================
+   2. APPLE STYLE SCROLL STORY EXPERIENCE SECTION
+   ========================================================================== */
+.scroll-story-section {
+    position: relative;
+    width: 100vw;
+    background-color: #070707;
+}
+
+.story-viewport {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.story-text-container {
+    position: absolute;
+    left: 10%;
+    top: 0;
+    width: 35%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.story-panel {
+    position: absolute;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.story-panel.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.story-panel h2 {
+    font-size: 3.5rem;
+    color: var(--champagne-gold);
+    margin-bottom: 20px;
+}
+
+.story-panel p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+.story-bottle-space {
+    position: absolute;
+    right: 20%;
+    width: 40%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 15;
+}
+
+.story-environment {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.mist-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 70% 50%, rgba(35,27,21,0.4) 0%, rgba(0,0,0,0) 60%);
+    opacity: 0;
+}
+
+.ingredient-scatter {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.ing-item {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    filter: blur(1px);
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+/* Update these classes in style.css */
+
+
+
+
+.rose-petal { 
+    background-image: url('petal.png'); 
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-color: transparent; 
+    width: 190px; /* Adjust size to fit your image */
+    height: 140px; 
+}
+
+.vanilla-pod { 
+    background-image: url('vanillapod.png'); 
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-color: transparent; 
+    width: 200px; 
+    height: 180px; 
+}
+
+.jasmine-flower { 
+    background-image: url('jasmineflower.png'); 
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-color: transparent; 
+    width: 140px; 
+    height: 140px; 
+}
+
+.amber-crystal { 
+    background-image: url('amber.png'); 
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-color: transparent; 
+    width: 170px; 
+    height: 170px; 
+}
+
+/* ==========================================================================
+   4. PERFUME COLLECTION SECTION
+   ========================================================================== */
+.collection-section {
+    padding: 140px 10%;
+    background-color: var(--bg-black);
+    position: relative;
+    z-index: 30;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-subtitle {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    color: var(--champagne-gold);
+    display: block;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 3.2rem;
+    color: var(--ivory);
+}
+
+.accent-line {
+    width: 60px;
+    height: 1px;
+    background-color: var(--champagne-gold);
+    margin: 20px auto 0 auto;
+}
+
+.collection-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background-color: var(--bg-dark-grey);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    width: 380px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: border 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-card:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.product-img-frame {
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    position: relative;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    transform: translateZ(30px);
+}
+
+.product-card:hover .product-img-frame {
+    transform: translateZ(50px) scale(1.05);
+}
+
+.product-info {
+    transform: translateZ(20px);
+}
+
+.prod-category {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.prod-name {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--ivory);
+}
+
+.prod-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-weight: 300;
+    height: 50px;
+}
+
+.prod-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 20px;
+}
+
+.prod-price {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--champagne-gold);
+}
+
+.btn-view-details {
+    background: transparent;
+    border: 1px solid var(--ivory);
+    color: var(--ivory);
+    padding: 10px 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-view-details:hover {
+    background-color: var(--ivory);
+    color: var(--bg-black);
+}
+
+/* ==========================================================================
+   5. EDITORIAL INGREDIENTS SECTION
+   ========================================================================== */
+.ingredients-section {
+    padding: 120px 10%;
+    background-color: var(--bg-dark-grey);
+    position: relative;
+    z-index: 30;
+}
+
+.editorial-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.editorial-left {
+    width: 55%;
+    padding-right: 80px;
+}
+
+.editorial-title {
+    font-size: 3.8rem;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+.editorial-lead {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 50px;
+}
+
+.ingredient-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.accordion-item h3 {
+    font-size: 1.3rem;
+    color: var(--ivory);
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.accordion-item p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+    display: none;
+}
+
+.accordion-item.active h3 {
+    color: var(--champagne-gold);
+}
+
+.accordion-item.active p {
+    display: block;
+}
+
+.editorial-right {
+    width: 45%;
+}
+
+.editorial-image-showcase {
+    width: 100%;
+    height: 550px;
+    position: relative;
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+}
+
+.ingredient-visual {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+}
+
+.ingredient-visual.active {
+    opacity: 1;
+}
+
+.abstract-graphic {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Premium Visual Abstractions serving as placeholder imagery placeholders */
+.pattern-rose { background: linear-gradient(135deg, #2b080f 0%, #000000 100%); }
+.pattern-rose::after { content: ''; position:absolute; width:150%; height:150%; top:-25%; left:-25%; background: radial-gradient(circle, rgba(168,46,68,0.3) 0%, rgba(0,0,0,0) 60%); animation: drift 20s infinite linear; }
+
+.pattern-oud { background: linear-gradient(135deg, #1f140a 0%, #050505 100%); }
+.pattern-oud::after { content: ''; position:absolute; width:150%; height:150%; top:-25%; left:-25%; background: radial-gradient(circle, rgba(110,65,7,0.35) 0%, rgba(0,0,0,0) 60%); animation: drift 25s infinite linear; }
+
+.pattern-vanilla { background: linear-gradient(135deg, #1f1d14 0%, #020202 100%); }
+.pattern-vanilla::after { content: ''; position:absolute; width:150%; height:150%; top:-25%; left:-25%; background: radial-gradient(circle, rgba(140,118,67,0.25) 0%, rgba(0,0,0,0) 60%); animation: drift 18s infinite linear; }
+
+@keyframes drift {
+    0% { transform: rotate(0deg) translate(0,0); }
+    50% { transform: rotate(180deg) translate(50px, 30px); }
+    100% { transform: rotate(360deg) translate(0,0); }
+}
+
+.visual-caption {
+    position: relative;
+    z-index: 5;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--champagne-gold);
+    border-left: 2px solid var(--champagne-gold);
+    padding-left: 15px;
+}
+
+/* ==========================================================================
+   6. FRAGRANCE EXPERIENCE SECTION
+   ========================================================================== */
+.experience-section {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0c0907;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 30;
+}
+
+.experience-lens-flare {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, rgba(35,22,10,0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: blur(5px);
+}
+
+.experience-fog {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.01) 0%, rgba(0,0,0,0) 60%);
+    top: 0;
+    left: -50%;
+    pointer-events: none;
+}
+
+.experience-content {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.experience-statement {
+    font-size: 4.8rem;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+.gold-gradient-text {
+    background: linear-gradient(90deg, #aa882c, var(--champagne-gold), #fff, var(--champagne-gold), #aa882c);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 6s linear infinite;
+}
+
+@keyframes shineText {
+    to { background-position: 200% center; }
+}
+
+.experience-subtext {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+/* ==========================================================================
+   7. HORIZONTAL SCROLL COLLECTION GALLERY
+   ========================================================================== */
+.horizontal-scroll-container {
+    background-color: var(--bg-black);
+    overflow: hidden;
+    width: 100vw;
+    position: relative;
+    z-index: 35;
+}
+
+.horizontal-track {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 400vw; /* 4 panels total */
+    height: 100vh;
+    will-change: transform;
+}
+
+.horizontal-slide {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8%;
+}
+
+.slide-intro {
+    background-color: #0f0f0f;
+    border-right: 1px solid rgba(212,175,55,0.05);
+}
+
+.slide-intro h2 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: var(--ivory);
+}
+
+.slide-intro p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 400px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.swipe-indicator {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--champagne-gold);
+}
+
+.campaign-editorial-card {
+    width: 80vw;
+    height: 70vh;
+    background-color: #161616;
+    border: 1px solid rgba(255,255,255,0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.editorial-photo-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(30%) contrast(110%);
+    transition: transform 0.8s ease;
+}
+
+.campaign-editorial-card:hover .editorial-photo-bg {
+    transform: scale(1.03);
+}
+
+/* Abstract Architectural Luxury Wallplates simulating high fashion campaign landscapes */
+.photo-1 { background: linear-gradient(45deg, #1a1512 0%, #3d3126 100%); }
+.photo-2 { background: linear-gradient(135deg, #2e2822 0%, #0f0f0e 100%); }
+.photo-3 { background: linear-gradient(225deg, #14181f 0%, #302621 100%); }
+
+.editorial-meta {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    z-index: 10;
+}
+
+.editorial-meta h3 {
+    font-size: 2.2rem;
+    color: var(--ivory);
+    margin-bottom: 5px;
+}
+
+.editorial-meta p {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--champagne-gold);
+}
+
+/* ==========================================================================
+   8. BRAND STORY SECTION
+   ========================================================================== */
+.brand-story-section {
+    padding: 160px 10%;
+    background-color: var(--bg-dark-grey);
+    position: relative;
+    z-index: 30;
+}
+
+.story-grid-layout {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.story-left-col {
+    width: 40%;
+}
+
+.huge-title {
+    font-size: 5.5rem;
+    line-height: 1.0;
+    color: var(--ivory);
+    text-transform: uppercase;
+}
+
+.story-right-col {
+    width: 60%;
+    padding-left: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.story-body-lead {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    line-height: 1.5;
+    color: var(--champagne-gold);
+    margin-bottom: 30px;
+}
+
+.story-body-text {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 40px;
+}
+
+.craftsmanship-seal {
+    width: 120px;
+    height: 120px;
+    border: 1px dashed var(--champagne-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    animation: rotateSeal 20s infinite linear;
+}
+
+.seal-circle {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--champagne-gold);
+}
+
+@keyframes rotateSeal {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   9. ELEGANT LUXURY FOOTER
+   ========================================================================== */
+.luxury-footer {
+    background-color: #050505;
+    border-top: 1px solid var(--glass-border);
+    padding: 100px 10% 40px 10%;
+    position: relative;
+    z-index: 40;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 80px;
+    max-width: 1400px;
+    margin: 0 auto 60px auto;
+}
+
+.footer-brand-column {
+    width: 30%;
+}
+
+.footer-logo {
+    font-size: 2.5rem;
+    letter-spacing: 8px;
+    margin-bottom: 10px;
+}
+
+.footer-brand-tagline {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.footer-links-column {
+    width: 18%;
+}
+
+.footer-links-column h4 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--champagne-gold);
+    margin-bottom: 25px;
+}
+
+.footer-links-column ul {
+    list-style: none;
+}
+
+.footer-links-column li {
+    margin-bottom: 15px;
+}
+
+.footer-links-column a {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    transition: color 0.3s ease;
+}
+
+.footer-links-column a:hover {
+    color: var(--ivory);
+}
+
+.footer-newsletter-column {
+    width: 28%;
+}
+
+.footer-newsletter-column h4 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--champagne-gold);
+    margin-bottom: 25px;
+}
+
+.footer-newsletter-column p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.newsletter-form {
+    display: flex;
+    border-bottom: 1px solid rgba(244, 241, 234, 0.2);
+    padding-bottom: 5px;
+}
+
+.newsletter-form input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    width: 85%;
+}
+
+.newsletter-form input::placeholder {
+    color: #555;
+}
+
+.btn-submit {
+    background: transparent;
+    border: none;
+    color: var(--champagne-gold);
+    font-size: 1.2rem;
+    cursor: none;
+    width: 15%;
+    text-align: right;
+    transition: transform 0.3s ease;
+}
+
+.newsletter-form:hover .btn-submit {
+    transform: translateX(5px);
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.copyright-text {
+    font-size: 0.75rem;
+    color: #555;
+    font-weight: 300;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 35px;
+}
+
+.footer-socials a {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: var(--champagne-gold);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN INTERFACE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .hero-section { flex-direction: column; justify-content: center; padding-top: 100px; }
+    .hero-container { width: 100%; text-align: center; }
+    .hero-desc { margin: 0 auto 40px auto; }
+    .hero-cta-group { justify-content: center; }
+    .hero-bottle-wrapper { position: relative; right: auto; top: auto; transform: none; margin-top: 60px; }
+    .story-text-container { width: 80%; left: 10%; }
+    .story-bottle-space { right: 5%; width: 90%; opacity: 0.15; }
+    .editorial-container { flex-direction: column; }
+    .editorial-left { width: 100%; padding-right: 0; margin-bottom: 60px; }
+    .editorial-right { width: 100%; }
+    .story-grid-layout { flex-direction: column; }
+    .story-left-col { width: 100%; margin-bottom: 40px; }
+    .story-right-col { width: 100%; padding-left: 0; }
+    .footer-top { flex-direction: column; }
+    .footer-brand-column, .footer-links-column, .footer-newsletter-column { width: 100%; }
+}
+
+@media (max-width: 768px) {
+    .navbar { padding: 20px 30px; }
+    .navbar.sticky { padding: 10px 30px; }
+    .nav-links { display: none; } /* Standard architectural optimization for mobile fallback layout */
+    .hero-title { font-size: 3rem; }
+    .section-title { font-size: 2.4rem; }
+    .editorial-title { font-size: 2.6rem; }
+    .huge-title { font-size: 3.5rem; }
+    .experience-statement { font-size: 2.8rem; }
+}
